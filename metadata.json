@@ -1,0 +1,6 @@
+{
+  "name": "Karunada-Kala",
+  "description": "A cultural discovery and preservation platform mapping Karnataka's traditional art forms, artisans, and upcoming performances.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Maps", "Firestore", "Authentication"]
+}

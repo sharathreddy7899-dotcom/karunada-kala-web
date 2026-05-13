@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "ArtForm": {
+      "title": "Art Form",
+      "description": "Details about a Karnataka art form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "history": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["Craft", "Performance"] }
+      },
+      "required": ["name", "description", "category"]
+    },
+    "Artisan": {
+      "title": "Artisan Profile",
+      "description": "Details about an authentic artisan",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "phone": { "type": "string" },
+        "artFormId": { "type": "string" },
+        "isWorkshop": { "type": "boolean" },
+        "location": { "type": "object" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["name", "phone", "artFormId"]
+    },
+    "Event": {
+      "title": "Cultural Event",
+      "description": "Upcoming cultural performance or event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artFormId": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "locationName": { "type": "string" },
+        "coordinates": { "type": "object" },
+        "organizer": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["title", "artFormId", "date"]
+    },
+    "WorkshopSignup": {
+      "title": "Workshop Sign-up",
+      "description": "Registration for learning an art form",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "artFormId": { "type": "string" },
+        "preferredDate": { "type": "string" },
+        "message": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "artFormId"]
+    }
+  },
+  "firestore": {
+    "/artForms/{id}": {
+      "schema": "ArtForm",
+      "description": "Global catalog of art forms (Read-only for public)"
+    },
+    "/artisans/{id}": {
+      "schema": "Artisan",
+      "description": "Directory of artisans and workshops"
+    },
+    "/events/{id}": {
+      "schema": "Event",
+      "description": "Community contributed cultural events"
+    },
+    "/signups/{id}": {
+      "schema": "WorkshopSignup",
+      "description": "User registrations for workshops"
+    }
+  }
+}
